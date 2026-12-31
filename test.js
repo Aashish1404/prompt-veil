@@ -17,6 +17,18 @@ for(const [text,terms] of [['[[PV_EMAIL_1]] A.B a.b','A.B'],['सीमा ज�
 }
 assert.equal(mask('abc@example.org','abc').output,'[[PV_EMAIL_1]]')
 assert.equal(mask('ordinary text').total,0)
+for(const phone of ['987 654 3210','+91-987-654-3210']){
+  const text='Call '+phone+' now'
+  const m=mask(text)
+  assert.equal(m.output,'Call [[PV_PHONE_1]] now')
+  assert.equal(m.total,1)
+  assert.equal(restore(m.output,m.dictionary),text)
+}
+for(const unchanged of ['123 456 7890','1987 654 3210','987 654 32101','9876543210123']){
+  const m=mask(unchanged)
+  assert.equal(m.output,unchanged)
+  assert.equal(m.total,0)
+}
 assert.equal(restore('[[PV_PAN_9]]',new Map()),'[[PV_PAN_9]]')
 assert.throws(()=>mask(' '))
 assert.throws(()=>mask('x'.repeat(100001)))
